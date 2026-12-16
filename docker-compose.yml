@@ -6,6 +6,8 @@ services:
         # image: yourdockeruser/microservice_project_microservice-1
         volumes:
             - ./microservice-1/app.js:/usr/src/app/app.js
+        cap_drop:
+            - NET_RAW
         expose:
             - '8080'
 
@@ -14,6 +16,8 @@ services:
         # image: yourdockeruser/microservice_project_microservice-2
         volumes:
             - ./microservice-2:/usr/src/app
+        cap_drop:
+            - NET_RAW
         expose:
             - '8080'
 
@@ -22,6 +26,8 @@ services:
         # image: yourdockeruser/microservice_project_website
         volumes: 
             - ./static-file-server/static-content:/usr/share/nginx/html
+        cap_drop:
+            - NET_RAW
         ports:
             - 80:80
         depends_on: 
